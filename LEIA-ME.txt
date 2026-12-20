@@ -1,0 +1,49 @@
+LUZART PAIVA IMOBILIÁRIA — como colocar no ar (Vercel + Supabase)
+=================================================================
+
+O site funciona de 2 jeitos:
+ - SEM configurar nada: usa o navegador (localStorage) — bom pra testar.
+ - COM Supabase: vira banco de dados real, aparece em qualquer celular/PC
+   e os links de cada imóvel funcionam pra qualquer pessoa.
+
+-----------------------------------------------------------------
+PARTE 1 — SUBIR NA VERCEL (5 min)
+-----------------------------------------------------------------
+1. Entre em vercel.com e faça login.
+2. Add New > Project.
+3. Arraste a pasta "luzart-site" inteira (ou suba por GitHub).
+4. Em Project Name coloque:  luzartimoveispaiva
+   (vai ficar https://luzartimoveispaiva.vercel.app)
+5. Deploy.
+
+Pronto: já abre com os imóveis e com as URLs bonitas tipo
+/imovel/comercial-a-venda-ce-eusebio-mangabeira-95m2-RS180000/id-xxxx
+
+-----------------------------------------------------------------
+PARTE 2 — ATIVAR O BANCO DE DADOS (Supabase)
+-----------------------------------------------------------------
+1. Entre em supabase.com > New project (anote a senha do banco).
+2. Menu "SQL Editor" > New query:
+   - Cole o conteúdo de  supabase.sql  e clique RUN.
+   - (Opcional) Cole  seed-imoveis.sql  e RUN  -> entra com os 8 imóveis.
+3. Menu "Authentication" > Users > Add user:
+   - Crie o SEU login de admin (e-mail + senha). É com ele que você
+     vai entrar no /admin.
+4. Menu "Project Settings" > "API". Copie:
+   - Project URL         (ex: https://abcdefgh.supabase.co)
+   - anon public key     (chave grande)
+5. Abra o arquivo  index.html  e preencha no topo:
+       const SB_URL='COLE_A_PROJECT_URL_AQUI';
+       const SB_KEY='COLE_A_ANON_KEY_AQUI';
+6. Salve e faça deploy de novo na Vercel (ou re-suba a pasta).
+
+Agora: /admin pede e-mail + senha (os do passo 3), o que você cadastrar
+salva no banco, as fotos vão pro Storage, e aparece pra todo mundo.
+
+-----------------------------------------------------------------
+OBS
+-----------------------------------------------------------------
+- Telefone/WhatsApp/e-mail e banners ficam em Configurações no /admin.
+  Coloque seu WhatsApp real (formato 5585XXXXXXXXX).
+- As fotos dos 8 imóveis iniciais estão na pasta img/.
+- CRECI 908J já está no site.

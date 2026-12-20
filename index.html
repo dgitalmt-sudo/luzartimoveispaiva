@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luzart Paiva Imobiliária</title>
+<style>
+  :root{
+    --navy:#102a43;
+    --navy-2:#13395e;
+    --gold:#c6a15b;
+    --gold-2:#b8914a;
+    --cream:#f7f4ef;
+    --ink:#1c2733;
+    --muted:#6b7a8d;
+    --line:#e5ddd1;
+    --white:#ffffff;
+    --shadow:0 10px 30px rgba(16,42,67,.12);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--cream);line-height:1.55}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  .container{max-width:1200px;margin:0 auto;padding:0 20px}
+  .btn{display:inline-flex;align-items:center;gap:8px;border:none;cursor:pointer;font-weight:600;border-radius:10px;padding:12px 22px;font-size:15px;transition:.2s;font-family:inherit}
+  .btn-gold{background:var(--gold);color:#fff}
+  .btn-gold:hover{background:var(--gold-2)}
+  .btn-outline{background:transparent;border:1.5px solid var(--gold);color:var(--gold)}
+  .btn-outline:hover{background:var(--gold);color:#fff}
+  .btn-navy{background:var(--navy);color:#fff}
+  .btn-navy:hover{background:var(--navy-2)}
+  .btn-ghost{background:#eef2f6;color:var(--navy)}
+  .btn-danger{background:#e2574c;color:#fff}
+  .btn-sm{padding:8px 14px;font-size:13px}
+
+  /* HEADER */
+  header{position:sticky;top:0;z-index:60;background:rgba(16,42,67,.97);backdrop-filter:blur(6px);box-shadow:0 2px 18px rgba(0,0,0,.15)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:12px;color:#fff}
+  .logo .mark{width:44px;height:44px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--gold);font-size:19px;letter-spacing:-1px}
+  .logo .txt b{display:block;font-size:19px;letter-spacing:.5px;line-height:1.1}
+  .logo .txt span{font-size:11px;color:var(--gold);letter-spacing:3px;text-transform:uppercase}
+  .menu{display:flex;gap:28px;align-items:center}
+  .menu a{color:#dfe7ef;font-size:15px;font-weight:500}
+  .menu a:hover{color:var(--gold)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .creci-badge{color:var(--gold);font-size:12px;border:1px solid rgba(198,161,91,.5);padding:5px 10px;border-radius:20px;letter-spacing:1px}
+  .burger{display:none;background:none;border:none;color:#fff;font-size:26px;cursor:pointer}
+
+  /* CAROUSEL */
+  .carousel{position:relative;height:560px;overflow:hidden;background:var(--navy)}
+  .slides{height:100%}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;display:flex;align-items:center}
+  .slide.active{opacity:1}
+  .slide .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+  .slide .overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,22,38,.92) 0%,rgba(9,22,38,.78) 45%,rgba(9,22,38,.45) 100%)}
+  .slide-content{position:relative;z-index:2;color:#fff;max-width:620px}
+  .slide-content .kicker{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:13px;font-weight:700;margin-bottom:14px}
+  .slide-content h1{font-size:46px;line-height:1.1;margin-bottom:16px;font-weight:800}
+  .slide-content p{font-size:18px;color:#e4ebf2;margin-bottom:26px;max-width:520px}
+  .car-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:5;background:rgba(255,255,255,.15);border:none;color:#fff;width:46px;height:46px;border-radius:50%;font-size:22px;cursor:pointer;transition:.2s}
+  .car-btn:hover{background:var(--gold)}
+  .car-prev{left:18px}.car-next{right:18px}
+  .dots{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:10px}
+  .dots button{width:11px;height:11px;border-radius:50%;border:none;background:rgba(255,255,255,.45);cursor:pointer;transition:.2s}
+  .dots button.active{background:var(--gold);width:28px;border-radius:6px}
+
+  /* SEARCH BAR */
+  .searchbar{max-width:1000px;margin:-46px auto 0;position:relative;z-index:20;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px}
+  .searchbar .field label{display:block;font-size:12px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+  .searchbar select,.searchbar input{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff}
+
+  /* SECTIONS */
+  section{padding:66px 0}
+  .sec-head{text-align:center;margin-bottom:42px}
+  .sec-head .kicker{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:13px;font-weight:700}
+  .sec-head h2{font-size:34px;color:var(--navy);margin-top:8px;font-weight:800}
+  .sec-head p{color:var(--muted);margin-top:8px;max-width:560px;margin-left:auto;margin-right:auto}
+
+  /* GRID */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 20px rgba(16,42,67,.08);transition:.25s;cursor:pointer;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .card .photo{height:220px;background:var(--navy);background-size:cover;background-position:center;position:relative}
+  .card .tag{position:absolute;top:14px;left:14px;background:var(--gold);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+  .card .tag.aluguel{background:var(--navy)}
+  .card .citytag{position:absolute;bottom:14px;left:14px;background:rgba(16,42,67,.8);color:#fff;font-size:12px;padding:5px 12px;border-radius:20px}
+  .card .body{padding:18px 20px;display:flex;flex-direction:column;flex:1}
+  .card .price{color:var(--navy);font-size:23px;font-weight:800}
+  .card .price small{font-size:13px;color:var(--muted);font-weight:500}
+  .card h3{font-size:17px;margin:8px 0 4px;color:var(--ink)}
+  .card .addr{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .card .feats{display:flex;gap:16px;border-top:1px solid var(--line);padding-top:14px;margin-top:auto;color:var(--muted);font-size:13.5px}
+  .card .feats span{display:flex;align-items:center;gap:5px}
+  .empty{text-align:center;color:var(--muted);padding:50px;grid-column:1/-1}
+
+  /* ABOUT */
+  .about{background:var(--navy);color:#fff}
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .about h2{font-size:32px;margin-bottom:18px}
+  .about .kicker{color:var(--gold);letter-spacing:4px;text-transform:uppercase;font-size:13px;font-weight:700;margin-bottom:10px}
+  .about p{color:#cbd6e2;margin-bottom:16px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:10px}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(198,161,91,.25);border-radius:12px;padding:20px}
+  .stat b{display:block;font-size:30px;color:var(--gold)}
+  .stat span{font-size:14px;color:#cbd6e2}
+  .cities-list{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+  .cities-list span{background:rgba(198,161,91,.15);border:1px solid rgba(198,161,91,.4);color:var(--gold);padding:6px 14px;border-radius:20px;font-size:14px}
+
+  /* CONTACT */
+  .contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  .contact .info p{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;color:var(--ink)}
+  .contact .info .ico{width:42px;height:42px;background:var(--cream);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .contact .info b{display:block}
+  .contact .info small{color:var(--muted)}
+  .wform{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px}
+  .wform input,.wform textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:9px;margin-bottom:14px;font-family:inherit;font-size:15px}
+
+  /* FOOTER */
+  footer{background:#0b1d31;color:#9fb0c3;padding:40px 0;text-align:center;font-size:14px}
+  footer .fcreci{color:var(--gold);margin-top:6px}
+  footer .admin-link{color:#3a5572;opacity:.6;font-size:12px;margin-top:14px;display:inline-block}
+
+  .whats-float{position:fixed;bottom:24px;right:24px;z-index:80;background:#25d366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:30px;cursor:pointer;transition:.2s}
+  .whats-float:hover{transform:scale(1.08)}
+
+  /* MODAL */
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(10,24,40,.75);display:none;align-items:flex-start;justify-content:center;padding:30px 16px;overflow-y:auto}
+  .modal.open{display:flex}
+  .modal-box{background:#fff;border-radius:var(--radius);max-width:860px;width:100%;overflow:hidden;position:relative;animation:pop .25s}
+  @keyframes pop{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+  .modal-close{position:absolute;top:14px;right:14px;z-index:10;background:rgba(0,0,0,.5);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+  .m-gallery{height:380px;background:var(--navy);position:relative}
+  .m-gallery .main{height:100%;background-size:cover;background-position:center}
+  .m-gallery .thumbs{position:absolute;bottom:12px;left:12px;display:flex;gap:8px}
+  .m-gallery .thumbs div{width:60px;height:44px;border-radius:7px;background-size:cover;background-position:center;cursor:pointer;border:2px solid transparent}
+  .m-gallery .thumbs div.active{border-color:var(--gold)}
+  .m-gallery .gnav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.4);border:none;color:#fff;width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:20px}
+  .m-gallery .gprev{left:12px}.m-gallery .gnext{right:12px}
+  .m-body{padding:26px 30px 32px}
+  .m-body .price{font-size:30px;color:var(--navy);font-weight:800}
+  .m-body h2{color:var(--ink);margin:6px 0}
+  .m-body .addr{color:var(--muted);margin-bottom:18px}
+  .m-feats{display:flex;flex-wrap:wrap;gap:22px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px}
+  .m-feats .f b{display:block;font-size:19px;color:var(--navy)}
+  .m-feats .f span{font-size:13px;color:var(--muted)}
+  .m-desc{color:#43515f;white-space:pre-wrap;margin-bottom:22px}
+
+  /* ADMIN */
+  .admin-wrap{display:none;min-height:100vh;background:#eef2f6}
+  .admin-wrap.show{display:block}
+  .site-wrap.hide{display:none}
+  .admin-top{background:var(--navy);color:#fff;padding:16px 0}
+  .admin-top .container{display:flex;justify-content:space-between;align-items:center}
+  .admin-top h1{font-size:20px}
+  .admin-top .gold{color:var(--gold)}
+  .admin-tabs{display:flex;gap:6px;background:#fff;padding:0 20px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+  .admin-tabs button{background:none;border:none;padding:16px 20px;font-size:15px;font-weight:600;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;font-family:inherit}
+  .admin-tabs button.active{color:var(--navy);border-bottom-color:var(--gold)}
+  .admin-panel{padding:28px 0;display:none}
+  .admin-panel.active{display:block}
+  .adm-card{background:#fff;border-radius:12px;box-shadow:0 3px 14px rgba(16,42,67,.07);padding:26px;margin-bottom:22px}
+  .adm-card h3{color:var(--navy);margin-bottom:18px;font-size:18px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .form-grid .full{grid-column:1/-1}
+  .fld label{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
+  .fld input,.fld select,.fld textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;font-size:15px;font-family:inherit}
+  .fld textarea{min-height:120px;resize:vertical}
+  .photo-drop{border:2px dashed var(--gold);border-radius:12px;padding:24px;text-align:center;color:var(--muted);cursor:pointer;background:#fffdf8}
+  .photo-drop:hover{background:#fdf7ec}
+  .photo-prev{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .photo-prev .pp{position:relative;width:92px;height:70px;border-radius:8px;background-size:cover;background-position:center;border:1px solid var(--line)}
+  .photo-prev .pp button{position:absolute;top:-7px;right:-7px;background:#e2574c;color:#fff;border:none;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:13px;line-height:1}
+  .adm-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .adm-item{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px rgba(16,42,67,.07)}
+  .adm-item .ph{height:150px;background:var(--navy);background-size:cover;background-position:center}
+  .adm-item .ct{padding:14px 16px}
+  .adm-item .ct b{color:var(--navy);font-size:17px}
+  .adm-item .ct p{color:var(--muted);font-size:13px;margin:3px 0 12px}
+  .adm-item .acts{display:flex;gap:8px}
+  .login-box{max-width:400px;margin:90px auto;background:#fff;border-radius:14px;box-shadow:var(--shadow);padding:40px}
+  .login-box h2{color:var(--navy);text-align:center;margin-bottom:6px}
+  .login-box p{color:var(--muted);text-align:center;margin-bottom:24px;font-size:14px}
+  .toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:14px 26px;border-radius:30px;z-index:200;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s}
+  .toast.show{opacity:1;bottom:40px}
+  .banner-adm{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}
+  .banner-adm .ba{width:180px;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1);position:relative}
+  .banner-adm .ba .img{height:100px;background-size:cover;background-position:center;background-color:var(--navy)}
+  .banner-adm .ba input{width:100%;border:none;border-top:1px solid var(--line);padding:7px;font-size:12px;font-family:inherit}
+  .banner-adm .ba button{position:absolute;top:6px;right:6px;background:#e2574c;color:#fff;border:none;width:24px;height:24px;border-radius:50%;cursor:pointer}
+
+  @media(max-width:900px){
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .about .wrap,.contact .wrap{grid-template-columns:1fr}
+    .searchbar{grid-template-columns:1fr 1fr}
+    .slide-content h1{font-size:34px}
+  }
+  @media(max-width:640px){
+    .menu,.creci-badge{display:none}
+    .burger{display:block}
+    .menu.mobile-open{display:flex;position:absolute;top:74px;left:0;right:0;background:var(--navy);flex-direction:column;padding:18px;gap:16px}
+    .grid{grid-template-columns:1fr}
+    .searchbar{grid-template-columns:1fr}
+    .carousel{height:480px}
+    .slide-content h1{font-size:28px}
+    .form-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ SITE ============ -->
+<div class="site-wrap" id="siteWrap">
+
+<header>
+  <div class="container nav">
+    <a href="#" class="logo">
+      <div class="mark">LP</div>
+      <div class="txt"><b>LUZART PAIVA</b><span>Imobiliária</span></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#imoveis">Imóveis</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <div class="nav-cta">
+      <span class="creci-badge">CRECI 908J</span>
+      <a class="btn btn-gold btn-sm" id="navWhats">WhatsApp</a>
+      <button class="burger" onclick="document.getElementById('menu').classList.toggle('mobile-open')">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- CAROUSEL -->
+<div class="carousel">
+  <div class="slides" id="slides"></div>
+  <button class="car-btn car-prev" onclick="moveSlide(-1)">‹</button>
+  <button class="car-btn car-next" onclick="moveSlide(1)">›</button>
+  <div class="dots" id="dots"></div>
+</div>
+
+<!-- SEARCH -->
+<div class="container">
+  <div class="searchbar">
+    <div class="field">
+      <label>Cidade</label>
+      <select id="fCity">
+        <option value="">Todas as cidades</option>
+        <option>Eusébio</option><option>Fortaleza</option>
+        <option>Itaitinga</option><option>Aquiraz</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Finalidade</label>
+      <select id="fPurpose"><option value="">Venda e Aluguel</option><option>Venda</option><option>Aluguel</option></select>
+    </div>
+    <div class="field">
+      <label>Tipo</label>
+      <select id="fType"><option value="">Todos os tipos</option><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Casa de Condomínio</option><option>Comercial</option></select>
+    </div>
+    <div class="field" style="display:flex;align-items:flex-end">
+      <button class="btn btn-navy" style="width:100%" onclick="renderProps()">Buscar</button>
+    </div>
+  </div>
+</div>
+
+<!-- IMÓVEIS -->
+<section id="imoveis">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Oportunidades</div>
+      <h2>Imóveis em Destaque</h2>
+      <p>Casas, apartamentos e terrenos no Eusébio, Fortaleza, Itaitinga e Aquiraz.</p>
+    </div>
+    <div class="grid" id="propGrid"></div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="about">
+  <div class="container wrap">
+    <div>
+      <div class="kicker">Quem Somos</div>
+      <h2>Realizando o sonho da casa própria</h2>
+      <p>A <b>Luzart Paiva Imobiliária</b> é especialista no mercado imobiliário da região metropolitana de Fortaleza. Atuamos com transparência e dedicação para encontrar o imóvel ideal para você e sua família.</p>
+      <p>Nossa equipe conhece de perto cada bairro do Eusébio, Fortaleza, Itaitinga e Aquiraz, oferecendo as melhores oportunidades de venda e locação.</p>
+      <div class="cities-list">
+        <span>📍 Eusébio</span><span>📍 Fortaleza</span><span>📍 Itaitinga</span><span>📍 Aquiraz</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="statTotal">0</b><span>Imóveis disponíveis</span></div>
+      <div class="stat"><b>4</b><span>Cidades atendidas</span></div>
+      <div class="stat"><b>CRECI</b><span>Registro 908J</span></div>
+      <div class="stat"><b>100%</b><span>Atendimento dedicado</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contact">
+  <div class="container">
+    <div class="sec-head">
+      <div class="kicker">Fale Conosco</div>
+      <h2>Entre em Contato</h2>
+    </div>
+    <div class="wrap">
+      <div class="info">
+        <p><span class="ico">📱</span><span><b id="cPhone">(85) 90000-0000</b><small>Telefone / WhatsApp</small></span></p>
+        <p><span class="ico">✉️</span><span><b id="cEmail">contato@luzartpaiva.com.br</b><small>E-mail</small></span></p>
+        <p><span class="ico">📍</span><span><b id="cAddr">Eusébio - CE</b><small>Endereço</small></span></p>
+        <p><span class="ico">🏷️</span><span><b>CRECI 908J</b><small>Registro profissional</small></span></p>
+      </div>
+      <div class="wform">
+        <input id="wfName" placeholder="Seu nome">
+        <input id="wfPhone" placeholder="Seu telefone">
+        <textarea id="wfMsg" placeholder="Qual imóvel você procura?" style="min-height:110px"></textarea>
+        <button class="btn btn-gold" style="width:100%" onclick="sendWhats()">Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <b style="color:#fff;font-size:17px">LUZART PAIVA IMOBILIÁRIA</b>
+    <div class="fcreci">CRECI 908J</div>
+    <div style="margin-top:8px">Eusébio · Fortaleza · Itaitinga · Aquiraz — Ceará</div>
+    <div style="margin-top:14px;font-size:12px;opacity:.6">© <span id="year"></span> Luzart Paiva. Todos os direitos reservados.</div>
+    <a class="admin-link" href="#admin" onclick="openAdmin()" style="color:#3a5572;font-size:12px;margin-top:14px;display:inline-block">Área administrativa</a>
+  </div>
+</footer>
+
+<a class="whats-float" id="whatsFloat" title="WhatsApp">💬</a>
+</div>
+
+<!-- ============ MODAL IMÓVEL ============ -->
+<div class="modal" id="propModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="m-gallery">
+      <div class="main" id="mMain"></div>
+      <button class="gnav gprev" onclick="galNav(-1)">‹</button>
+      <button class="gnav gnext" onclick="galNav(1)">›</button>
+      <div class="thumbs" id="mThumbs"></div>
+    </div>
+    <div class="m-body">
+      <div class="price" id="mPrice"></div>
+      <h2 id="mTitle"></h2>
+      <div class="addr" id="mAddr"></div>
+      <div class="m-feats" id="mFeats"></div>
+      <div class="m-desc" id="mDesc"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn btn-gold" id="mWhats">Tenho interesse — falar no WhatsApp</button>
+        <button class="btn btn-ghost" id="mShare">🔗 Copiar link</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN ============ -->
+<div class="admin-wrap" id="adminWrap">
+  <!-- LOGIN -->
+  <div id="loginView">
+    <div class="login-box">
+      <div style="text-align:center;margin-bottom:18px"><div class="logo" style="justify-content:center"><div class="mark" style="color:var(--navy);border-color:var(--navy)">LP</div></div></div>
+      <h2>Painel Administrativo</h2>
+      <p>Luzart Paiva Imobiliária</p>
+      <div class="fld" id="admEmailWrap" style="display:none"><label>E-mail</label><input type="email" id="admEmail" placeholder="seu@email.com" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="fld"><label>Senha</label><input type="password" id="admPass" placeholder="Digite a senha" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <button class="btn btn-navy" style="width:100%;margin-top:8px" onclick="doLogin()">Entrar</button>
+      <p id="loginHint" style="margin-top:16px;font-size:12px">Senha padrão: <b>luzart908</b> (troque na aba Configurações)</p>
+      <a href="#" onclick="closeAdmin();return false" style="display:block;text-align:center;margin-top:14px;color:var(--gold);font-size:14px">← Voltar ao site</a>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="dashView" style="display:none">
+    <div class="admin-top">
+      <div class="container">
+        <h1>Painel <span class="gold">Luzart Paiva</span></h1>
+        <div style="display:flex;gap:10px">
+          <a href="#" class="btn btn-gold btn-sm" onclick="closeAdmin();return false">Ver site</a>
+          <button class="btn btn-ghost btn-sm" onclick="logout()">Sair</button>
+        </div>
+      </div>
+    </div>
+    <div class="admin-tabs">
+      <button class="active" onclick="admTab('tabList',this)">Imóveis</button>
+      <button onclick="admTab('tabNew',this);resetForm()">+ Novo Imóvel</button>
+      <button onclick="admTab('tabBanner',this)">Banners</button>
+      <button onclick="admTab('tabConfig',this)">Configurações</button>
+    </div>
+    <div class="container">
+      <!-- LISTA -->
+      <div class="admin-panel active" id="tabList">
+        <div class="adm-card">
+          <h3>Imóveis cadastrados (<span id="admCount">0</span>)</h3>
+          <div class="adm-list" id="admList"></div>
+        </div>
+      </div>
+
+      <!-- NOVO/EDITAR -->
+      <div class="admin-panel" id="tabNew">
+        <div class="adm-card">
+          <h3 id="formTitle">Cadastrar novo imóvel</h3>
+          <input type="hidden" id="editId">
+          <div class="form-grid">
+            <div class="fld full"><label>Título do anúncio *</label><input id="pTitle" placeholder="Ex: Casa duplex em condomínio fechado"></div>
+            <div class="fld"><label>Cidade *</label><select id="pCity"><option>Eusébio</option><option>Fortaleza</option><option>Itaitinga</option><option>Aquiraz</option></select></div>
+            <div class="fld"><label>Bairro</label><input id="pDistrict" placeholder="Ex: Precabura"></div>
+            <div class="fld full"><label>Endereço completo</label><input id="pAddress" placeholder="Rua, número..."></div>
+            <div class="fld"><label>Tipo *</label><select id="pType"><option>Casa</option><option>Apartamento</option><option>Terreno</option><option>Casa de Condomínio</option><option>Comercial</option></select></div>
+            <div class="fld"><label>Finalidade *</label><select id="pPurpose"><option>Venda</option><option>Aluguel</option></select></div>
+            <div class="fld"><label>Valor (R$) *</label><input id="pPrice" type="number" placeholder="450000"></div>
+            <div class="fld"><label>Área (m²)</label><input id="pArea" type="number" placeholder="180"></div>
+            <div class="fld"><label>Quartos</label><input id="pBed" type="number" placeholder="3"></div>
+            <div class="fld"><label>Banheiros</label><input id="pBath" type="number" placeholder="2"></div>
+            <div class="fld"><label>Vagas garagem</label><input id="pGarage" type="number" placeholder="2"></div>
+            <div class="fld"><label>Suítes</label><input id="pSuite" type="number" placeholder="1"></div>
+            <div class="fld full"><label>Descrição</label><textarea id="pDesc" placeholder="Descreva o imóvel, diferenciais, lazer, acabamentos..."></textarea></div>
+            <div class="fld full">
+              <label>Fotos do imóvel</label>
+              <div class="photo-drop" onclick="document.getElementById('pPhotos').click()">
+                📷 Clique para adicionar fotos (a 1ª será a capa)
+              </div>
+              <input type="file" id="pPhotos" accept="image/*" multiple style="display:none" onchange="addPhotos(event)">
+              <div class="photo-prev" id="photoPrev"></div>
+            </div>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:22px">
+            <button class="btn btn-gold" onclick="saveProp()">💾 Salvar imóvel</button>
+            <button class="btn btn-ghost" onclick="resetForm();admTab('tabList',document.querySelector('.admin-tabs button'))">Cancelar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANNERS -->
+      <div class="admin-panel" id="tabBanner">
+        <div class="adm-card">
+          <h3>Banners do carrossel</h3>
+          <p style="color:var(--muted);margin-bottom:16px;font-size:14px">Adicione fotos (ex: casal feliz segurando a chave da casa nova). Edite o texto de cada banner. Sem fotos, o site usa a arte padrão.</p>
+          <div class="photo-drop" onclick="document.getElementById('bPhotos').click()">🖼️ Clique para adicionar imagens de banner</div>
+          <input type="file" id="bPhotos" accept="image/*" multiple style="display:none" onchange="addBanner(event)">
+          <div class="banner-adm" id="bannerAdm"></div>
+        </div>
+      </div>
+
+      <!-- CONFIG -->
+      <div class="admin-panel" id="tabConfig">
+        <div class="adm-card">
+          <h3>Dados de contato</h3>
+          <div class="form-grid">
+            <div class="fld"><label>Telefone exibido</label><input id="sPhone"></div>
+            <div class="fld"><label>WhatsApp (só números, com DDD)</label><input id="sWhats" placeholder="5585900000000"></div>
+            <div class="fld"><label>E-mail</label><input id="sEmail"></div>
+            <div class="fld"><label>Endereço</label><input id="sAddr"></div>
+          </div>
+          <button class="btn btn-gold" style="margin-top:18px" onclick="saveConfig()">Salvar dados</button>
+        </div>
+        <div class="adm-card">
+          <h3>Segurança</h3>
+          <div class="fld" style="max-width:360px"><label>Nova senha do painel</label><input id="sPass" type="text"></div>
+          <button class="btn btn-navy" style="margin-top:14px" onclick="savePass()">Alterar senha</button>
+        </div>
+        <div class="adm-card">
+          <h3>Backup dos dados</h3>
+          <p style="color:var(--muted);font-size:14px;margin-bottom:14px">Os dados ficam salvos neste navegador. Exporte um backup para não perder.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-ghost" onclick="exportData()">⬇️ Exportar backup</button>
+            <button class="btn btn-ghost" onclick="document.getElementById('importFile').click()">⬆️ Importar backup</button>
+            <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ===== CONFIG SUPABASE — preencha para ativar o banco de dados real ===== */
+const SB_URL=''; // ex: https://xxxxxxxx.supabase.co
+const SB_KEY=''; // chave anon / public
+let sb=null,USE_SB=false,sbUser=null;
+
+/* ========= STORE ========= */
+const DB_KEY='luzart_db_v1';
+let db={props:[],banners:[],config:{phone:'(85) 90000-0000',whats:'5585900000000',email:'contato@luzartpaiva.com.br',addr:'Eusébio - CE',pass:'luzart908'}};
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(DB_KEY));if(d)return d;}catch(e){}
+  return {props:seed(),banners:[],config:{phone:'(85) 90000-0000',whats:'5585900000000',email:'contato@luzartpaiva.com.br',addr:'Eusébio - CE',pass:'luzart908'}};
+}
+function save(){localStorage.setItem(DB_KEY,JSON.stringify(db));}
+function seed(){return [
+  {id:id(),title:'Casa Duplex em Condomínio Fechado',city:'Eusébio',district:'Precabura',address:'Rua das Palmeiras, 120',type:'Casa de Condomínio',purpose:'Venda',price:620000,area:210,bed:4,bath:3,garage:2,suite:2,desc:'Linda casa duplex em condomínio fechado com total segurança. Área de lazer completa com piscina, salão de festas e quadra. Acabamento de alto padrão, cozinha gourmet integrada e amplo quintal.',photos:[]},
+  {id:id(),title:'Apartamento Beira-Mar',city:'Fortaleza',district:'Meireles',address:'Av. Beira Mar, 2500',type:'Apartamento',purpose:'Venda',price:890000,area:95,bed:3,bath:2,garage:2,suite:1,desc:'Apartamento com vista deslumbrante para o mar. Varanda gourmet, 3 quartos sendo 1 suíte, pronto para morar. Prédio com infraestrutura completa de lazer.',photos:[]},
+  {id:id(),title:'Terreno Plano para Construção',city:'Aquiraz',district:'Porto das Dunas',address:'Loteamento Costa do Sol',type:'Terreno',purpose:'Venda',price:185000,area:360,bed:0,bath:0,garage:0,suite:0,desc:'Excelente terreno plano próximo às melhores praias de Aquiraz. Documentação em dia, ideal para construir a casa dos seus sonhos ou investir.',photos:[]},
+  {id:id(),title:'Casa para Aluguel com Quintal',city:'Itaitinga',district:'Centro',address:'Rua São José, 45',type:'Casa',purpose:'Aluguel',price:1500,area:140,bed:3,bath:2,garage:1,suite:1,desc:'Casa espaçosa para locação, 3 quartos, quintal amplo com área coberta. Localização tranquila e de fácil acesso. Ideal para famílias.',photos:[]}
+];}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+
+/* ---- injeção de teste (coordenadas enviadas) — roda uma vez, não apaga nada ---- */
+function injectDemoCoords(){
+  if(localStorage.getItem('luzart_demo_coords')==='1')return;
+  const demo=[
+    {id:id(),title:'Ponto Comercial com Mezanino',city:'Eusébio',district:'Eusébio (Centro)',address:'Coord. -3,874762, -38,460372 · Plus Code 69834GGQ+3V · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Venda',price:320000,area:90,bed:0,bath:1,garage:0,suite:0,desc:'Ponto comercial térreo com escada de acesso a mezanino/segundo pavimento e grande vão gradeado na fachada. Ótimo para loja, depósito ou escritório. Localização comercial no Eusébio.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['img/imovel-1.png']},
+    {id:id(),title:'Ponto Comercial em Esquina Movimentada',city:'Eusébio',district:'Eusébio (Centro)',address:'Coord. -3,865886, -38,469489 · Plus Code 69834GMJ+J6 · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Venda',price:450000,area:120,bed:0,bath:2,garage:3,suite:0,desc:'Ponto comercial de esquina em área de grande fluxo, atualmente operando como barbearia. Fachada ampla, estacionamento à frente e boa visibilidade. Ideal para comércio ou serviços.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['img/imovel-2.png']},
+    {id:id(),title:'Loja Comercial Pronta',city:'Eusébio',district:'Eusébio',address:'Coord. -3,858090, -38,456892 · Nº 104 · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Aluguel',price:2200,area:70,bed:0,bath:1,garage:0,suite:0,desc:'Loja comercial com fachada revestida em porcelanato, toldo e vitrine. Pronta para funcionar, atualmente ocupada por loja de artigos esportivos. Excelente para varejo no Eusébio.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['img/imovel-3.png']}
+  ];
+  db.props=demo.concat(db.props);
+  try{save();localStorage.setItem('luzart_demo_coords','1');}catch(e){}
+}
+/* ---- v2: todos viram VENDA + 2 fotos novas (sem coordenada enviada) ---- */
+function injectDemoCoordsV2(){
+  if(localStorage.getItem('luzart_demo_coords_v2')==='1')return;
+  // todos os imóveis de teste passam a ser Venda
+  db.props.forEach(p=>{if(p.desc&&p.desc.indexOf('cadastrado a partir das coordenadas')>-1)p.purpose='Venda';});
+  const demo2=[
+    {id:id(),title:'Salão/Studio de Beleza Montado',city:'Eusébio',district:'Eusébio',address:'(coordenada ainda não enviada — adicionar no admin)',type:'Comercial',purpose:'Venda',price:380000,area:80,bed:0,bath:2,garage:1,suite:0,desc:'Ponto comercial com fachada moderna, funcionando como studio de beleza. Vitrine de vidro, toldo e ótima apresentação. Pronto para salão, clínica ou varejo.\n\n(Imóvel de teste cadastrado pela foto enviada.)',photos:['img/imovel-4.png']},
+    {id:id(),title:'Loja Comercial com Pavimento Superior',city:'Eusébio',district:'Eusébio',address:'(coordenada ainda não enviada — adicionar no admin)',type:'Comercial',purpose:'Venda',price:520000,area:160,bed:0,bath:2,garage:2,suite:0,desc:'Imóvel comercial amplo com loja térrea (atual depósito de material de construção) e pavimento superior. Fachada extensa, ideal para comércio de grande porte ou uso misto.\n\n(Imóvel de teste cadastrado pela foto enviada.)',photos:['img/imovel-5.png']}
+  ];
+  db.props=demo2.concat(db.props);
+  try{save();localStorage.setItem('luzart_demo_coords_v2','1');}catch(e){}
+}
+/* ---- v3: endereços reais + valores (casados pela foto, na ordem enviada) ---- */
+function injectDemoCoordsV3(){
+  if(localStorage.getItem('luzart_demo_coords_v3')==='1')return;
+  const patch={
+    'img/imovel-1.png':{address:'R. Acilon Gonçalves Pinto, 345 - Amador',district:'Amador',cep:'61770-090',price:160000,area:50},
+    'img/imovel-2.png':{address:'R. Manoel Gouvêia, s/n - Pedras',district:'Pedras',cep:'61768-830',price:200000,area:80},
+    'img/imovel-3.png':{address:'R. do Cruzeiro, 1043 - Mangabeira',district:'Mangabeira',cep:'61760-000',price:180000,area:95},
+    'img/imovel-4.png':{address:'Av. Eusébio de Queiroz, 1450 - Tamatanduba',district:'Tamatanduba',cep:'61768-680',price:140000,area:48},
+    'img/imovel-5.png':{address:'Estr. Barão de Aquiraz, 3193 - Coaçu',district:'Coaçu',cep:'60871-680',price:170000,area:80}
+  };
+  db.props.forEach(p=>{
+    const key=(p.photos&&p.photos[0])||'';const d=patch[key];
+    if(d){p.address=d.address+' - Eusébio/CE, CEP '+d.cep;p.district=d.district;p.price=d.price;p.area=d.area;p.city='Eusébio';p.purpose='Venda';}
+  });
+  try{save();localStorage.setItem('luzart_demo_coords_v3','1');}catch(e){}
+}
+/* ---- v4: imóveis em Itaitinga ---- */
+function injectDemoItaitinga(){
+  if(localStorage.getItem('luzart_demo_itaitinga')==='1')return;
+  const demo=[
+    {id:id(),title:'Ponto Comercial no Centro de Itaitinga',city:'Itaitinga',district:'Centro',address:'R. Manoel de Souza, 215 - Centro - Itaitinga/CE, CEP 61880-071',type:'Comercial',purpose:'Venda',price:120000,area:45,bed:0,bath:1,garage:0,suite:0,desc:'Ponto comercial térreo no centro de Itaitinga, área de bom fluxo de pessoas. Ideal para loja de varejo ou serviços.',photos:['img/imovel-6.png']},
+    {id:id(),title:'Loja Comercial - Centro de Itaitinga',city:'Itaitinga',district:'Centro',address:'R. Rodolfo Pereira Cavalcante, 132 - Centro - Itaitinga/CE, CEP 61800-550',type:'Comercial',purpose:'Venda',price:140000,area:50,bed:0,bath:1,garage:0,suite:0,desc:'Loja comercial com fachada em bom estado e vitrine, pronta para funcionar. Localização central em Itaitinga.',photos:['img/imovel-7.png']},
+    {id:id(),title:'Loja em Galeria Comercial com Estacionamento',city:'Itaitinga',district:'Centro',address:'R. Rodolfo Pereira Cavalcante, 200 - Centro - Itaitinga/CE, CEP 61880-000',type:'Comercial',purpose:'Venda',price:250000,area:90,bed:0,bath:2,garage:0,suite:0,desc:'Loja em galeria comercial moderna com amplo estacionamento à frente e grande circulação. Excelente para comércio, alimentação ou serviços.',photos:['img/imovel-8.png']}
+  ];
+  db.props=demo.concat(db.props);
+  try{save();localStorage.setItem('luzart_demo_itaitinga','1');}catch(e){}
+}
+/* ========= UTIL ========= */
+function money(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR');}
+/* ---- links personalizados por imóvel (estilo chavesnamao) ---- */
+const START_PATH=(location.pathname||'/').replace(/\/imovel\/.*$/,'')||'/';
+function slugify(s){return (s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+function propCode(p){if(p.code)return p.code;let h=5381;for(const c of p.id)h=((h*33)^c.charCodeAt(0))>>>0;return (''+h).padStart(8,'0').slice(0,8);}
+function propSlug(p){
+  const fin=p.purpose==='Aluguel'?'para-alugar':'a-venda';
+  return slugify([p.type,fin,'ce',p.city,p.district,(p.area?p.area+'m2':''),'RS'+p.price].filter(Boolean).join(' '));
+}
+function propPath(p){return '/imovel/'+propSlug(p)+'/id-'+propCode(p);}
+function propUrl(p){return location.origin+START_PATH.replace(/\/$/,'')+propPath(p);}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+function waLink(txt){return 'https://wa.me/'+(db.config.whats||'5585900000000')+(txt?('?text='+encodeURIComponent(txt)):'');}
+
+/* image resize to keep localStorage light */
+function resizeImg(file,cb){
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      const max=1280;let{width:w,height:h}=img;
+      if(w>max||h>max){const s=max/Math.max(w,h);w=Math.round(w*s);h=Math.round(h*s);}
+      const c=document.createElement('canvas');c.width=w;c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      cb(c.toDataURL('image/jpeg',0.78));
+    };
+    img.src=e.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+/* ========= CAROUSEL ========= */
+let curSlide=0,slideTimer;
+const defaultBanners=[
+  {photo:'img/imovel-3.png',kicker:'Luzart Paiva Imobiliária',title:'Imóveis comerciais e residenciais na região de Fortaleza',text:'Compra, venda e locação no Eusébio, Fortaleza, Itaitinga e Aquiraz.'},
+  {photo:'img/imovel-2.png',kicker:'Pontos comerciais',title:'Oportunidades para o seu negócio',text:'Lojas, salões e pontos comerciais em localizações estratégicas.'},
+  {photo:'img/imovel-4.png',kicker:'CRECI 908J · Atendimento especializado',title:'Negocie com quem conhece a região',text:'Assessoria completa, do primeiro contato à assinatura do contrato.'}
+];
+function buildCarousel(){
+  const useBanners = db.banners.length?db.banners.map((b,i)=>({photo:b.photo,title:b.title||defaultBanners[i%3].title,text:b.text||'',kicker:'Luzart Paiva Imobiliária'})):defaultBanners;
+  const wrap=document.getElementById('slides');const dots=document.getElementById('dots');
+  wrap.innerHTML='';dots.innerHTML='';
+  useBanners.forEach((b,i)=>{
+    const bgStyle=b.photo?`background-image:url('${b.photo}')`:`background:linear-gradient(120deg,#0b1d31,#13395e)`;
+    const slide=document.createElement('div');slide.className='slide'+(i===0?' active':'');
+    slide.innerHTML=`
+      <div class="bg" style="${bgStyle}"></div>
+      <div class="overlay"></div>
+      <div class="container"><div class="slide-content">
+        <div class="kicker">${b.kicker||'Luzart Paiva Imobiliária'}</div>
+        <h1>${b.title}</h1>
+        <p>${b.text||''}</p>
+        <div style="display:flex;gap:14px;flex-wrap:wrap">
+          <a href="#imoveis" class="btn btn-gold">Ver imóveis</a>
+          <a href="${waLink('Olá! Vim pelo site da Luzart Paiva e gostaria de atendimento.')}" target="_blank" class="btn btn-outline">Falar com corretor</a>
+        </div>
+      </div></div>`;
+    wrap.appendChild(slide);
+    const d=document.createElement('button');if(i===0)d.className='active';d.onclick=()=>goSlide(i);dots.appendChild(d);
+  });
+  curSlide=0;restartTimer();
+}
+function goSlide(n){
+  const slides=document.querySelectorAll('.slide');const dots=document.querySelectorAll('.dots button');
+  if(!slides.length)return;
+  slides[curSlide].classList.remove('active');dots[curSlide].classList.remove('active');
+  curSlide=(n+slides.length)%slides.length;
+  slides[curSlide].classList.add('active');dots[curSlide].classList.add('active');
+}
+function moveSlide(d){goSlide(curSlide+d);restartTimer();}
+function restartTimer(){clearInterval(slideTimer);slideTimer=setInterval(()=>goSlide(curSlide+1),5500);}
+
+/* ========= RENDER PROPS ========= */
+function renderProps(){
+  const city=document.getElementById('fCity').value;
+  const purpose=document.getElementById('fPurpose').value;
+  const type=document.getElementById('fType').value;
+  const grid=document.getElementById('propGrid');
+  let list=db.props.filter(p=>(!city||p.city===city)&&(!purpose||p.purpose===purpose)&&(!type||p.type===type));
+  document.getElementById('statTotal').textContent=db.props.length;
+  if(!list.length){grid.innerHTML='<div class="empty">Nenhum imóvel encontrado com esses filtros.</div>';return;}
+  grid.innerHTML=list.map(p=>{
+    const cover=p.photos&&p.photos[0];
+    const cs=cover?`background-image:url('${cover}')`:`background:linear-gradient(135deg,#102a43,#1d4e7a);display:flex;align-items:center;justify-content:center;font-size:54px`;
+    return `<div class="card" onclick="openProp('${p.id}')">
+      <div class="photo" style="${cs}">${cover?'':'🏠'}
+        <span class="tag ${p.purpose==='Aluguel'?'aluguel':''}">${p.purpose}</span>
+        <span class="citytag">📍 ${p.city}</span>
+      </div>
+      <div class="body">
+        <div class="price">${money(p.price)}${p.purpose==='Aluguel'?'<small>/mês</small>':''}</div>
+        <h3>${p.title}</h3>
+        <div class="addr">${p.district?p.district+' · ':''}${p.type}</div>
+        <div class="feats">
+          ${p.bed?`<span>🛏️ ${p.bed} qts</span>`:''}
+          ${p.bath?`<span>🚿 ${p.bath} ban.</span>`:''}
+          ${p.garage?`<span>🚗 ${p.garage} vg</span>`:''}
+          ${p.area?`<span>📐 ${p.area}m²</span>`:''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ========= MODAL ========= */
+let galPhotos=[],galIdx=0,galProp=null;
+function openProp(pid,fromRoute){
+  const p=db.props.find(x=>x.id===pid);if(!p)return;galProp=p;
+  galPhotos=(p.photos&&p.photos.length)?p.photos:[null];galIdx=0;
+  document.getElementById('mPrice').innerHTML=money(p.price)+(p.purpose==='Aluguel'?'<small style="font-size:15px;color:var(--muted)"> /mês</small>':'');
+  document.getElementById('mTitle').textContent=p.title;
+  document.getElementById('mAddr').textContent=[p.address,p.district,p.city].filter(Boolean).join(', ');
+  const feats=[['🛏️',p.bed,'Quartos'],['🛁',p.suite,'Suítes'],['🚿',p.bath,'Banheiros'],['🚗',p.garage,'Vagas'],['📐',p.area?p.area+'m²':0,'Área'],['🏷️',p.type,'Tipo']];
+  document.getElementById('mFeats').innerHTML=feats.filter(f=>f[1]).map(f=>`<div class="f"><b>${f[0]} ${f[1]}</b><span>${f[2]}</span></div>`).join('');
+  document.getElementById('mDesc').textContent=p.desc||'';
+  document.getElementById('mWhats').onclick=()=>window.open(waLink(`Olá! Tenho interesse no imóvel: ${p.title} (${p.city}) - ${money(p.price)}. Vim pelo site.`),'_blank');
+  const url=propUrl(p);
+  document.getElementById('mShare').onclick=()=>{
+    if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Link copiado!')).catch(()=>prompt('Copie o link:',url));}
+    else prompt('Copie o link:',url);
+  };
+  if(!fromRoute){try{history.pushState({pid:p.id},'',propPath(p));}catch(e){location.hash='imovel-'+propCode(p);}}
+  renderGallery();
+  document.getElementById('propModal').classList.add('open');
+}
+function renderGallery(){
+  const main=document.getElementById('mMain');const ph=galPhotos[galIdx];
+  main.style.cssText=ph?`background-image:url('${ph}')`:'background:linear-gradient(135deg,#102a43,#1d4e7a);display:flex;align-items:center;justify-content:center;font-size:90px';
+  main.textContent=ph?'':'🏠';
+  document.getElementById('mThumbs').innerHTML=galPhotos.length>1?galPhotos.map((p,i)=>`<div class="${i===galIdx?'active':''}" style="background-image:url('${p}')" onclick="galIdx=${i};renderGallery()"></div>`).join(''):'';
+}
+function galNav(d){galIdx=(galIdx+d+galPhotos.length)%galPhotos.length;renderGallery();}
+function closeModal(restoreUrl){
+  document.getElementById('propModal').classList.remove('open');
+  if(restoreUrl!==false){
+    try{if(/\/imovel\//.test(location.pathname))history.pushState({},'',START_PATH);}catch(e){}
+    if(/imovel-/.test(location.hash))location.hash='';
+  }
+}
+document.getElementById('propModal').onclick=e=>{if(e.target.id==='propModal')closeModal();};
+
+/* ========= ADMIN ========= */
+function openAdmin(){location.hash='admin';showAdmin();}
+function showAdmin(){
+  document.getElementById('siteWrap').classList.add('hide');
+  document.getElementById('adminWrap').classList.add('show');
+  const authed=USE_SB?!!sbUser:(sessionStorage.getItem('luzart_auth')==='1');
+  if(authed){enterDash();}
+  else{document.getElementById('loginView').style.display='block';document.getElementById('dashView').style.display='none';}
+}
+function closeAdmin(){
+  location.hash='';
+  document.getElementById('adminWrap').classList.remove('show');
+  document.getElementById('siteWrap').classList.remove('hide');
+  renderProps();buildCarousel();refreshSite();
+}
+async function doLogin(){
+  if(USE_SB){
+    const email=document.getElementById('admEmail').value.trim();
+    const pass=document.getElementById('admPass').value;
+    const {data,error}=await sb.auth.signInWithPassword({email,password:pass});
+    if(error){toast('E-mail ou senha inválidos');return;}
+    sbUser=data.user;enterDash();
+  }else{
+    if(document.getElementById('admPass').value===db.config.pass){sessionStorage.setItem('luzart_auth','1');enterDash();}
+    else toast('Senha incorreta');
+  }
+}
+async function logout(){
+  if(USE_SB){try{await sb.auth.signOut();}catch(e){}sbUser=null;}
+  else sessionStorage.removeItem('luzart_auth');
+  document.getElementById('loginView').style.display='block';document.getElementById('dashView').style.display='none';document.getElementById('admPass').value='';
+}
+function enterDash(){
+  document.getElementById('loginView').style.display='none';
+  document.getElementById('dashView').style.display='block';
+  loadConfigForm();renderAdmList();renderBannerAdm();
+}
+function admTab(tabId,btn){
+  document.querySelectorAll('.admin-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  document.querySelectorAll('.admin-tabs button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+/* ----- photos form ----- */
+let formPhotos=[];
+async function addPhotos(e){
+  const files=[...e.target.files];
+  if(USE_SB){
+    toast('Enviando fotos...');
+    for(const f of files){
+      const path=Date.now()+'-'+Math.random().toString(36).slice(2,7)+'-'+f.name.replace(/[^a-z0-9.]+/gi,'_');
+      const {error}=await sb.storage.from('imoveis').upload(path,f,{cacheControl:'3600',upsert:false});
+      if(error){toast('Erro no upload: '+error.message);continue;}
+      const {data}=sb.storage.from('imoveis').getPublicUrl(path);
+      formPhotos.push(data.publicUrl);
+    }
+    renderFormPhotos();
+  }else{
+    let done=0;
+    files.forEach(f=>resizeImg(f,data=>{formPhotos.push(data);done++;if(done===files.length)renderFormPhotos();}));
+  }
+  e.target.value='';
+}
+function renderFormPhotos(){
+  document.getElementById('photoPrev').innerHTML=formPhotos.map((p,i)=>`<div class="pp" style="background-image:url('${p}')"><button onclick="formPhotos.splice(${i},1);renderFormPhotos()">✕</button></div>`).join('');
+}
+function resetForm(){
+  formPhotos=[];['pTitle','pDistrict','pAddress','pPrice','pArea','pBed','pBath','pGarage','pSuite','pDesc'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('editId').value='';document.getElementById('formTitle').textContent='Cadastrar novo imóvel';
+  renderFormPhotos();
+}
+async function saveProp(){
+  const t=document.getElementById('pTitle').value.trim();
+  const price=document.getElementById('pPrice').value;
+  if(!t){toast('Informe o título');return;}
+  if(!price){toast('Informe o valor');return;}
+  const obj={
+    title:t,city:document.getElementById('pCity').value,district:document.getElementById('pDistrict').value.trim(),
+    address:document.getElementById('pAddress').value.trim(),type:document.getElementById('pType').value,
+    purpose:document.getElementById('pPurpose').value,price:+price,area:+document.getElementById('pArea').value||0,
+    bed:+document.getElementById('pBed').value||0,bath:+document.getElementById('pBath').value||0,
+    garage:+document.getElementById('pGarage').value||0,suite:+document.getElementById('pSuite').value||0,
+    desc:document.getElementById('pDesc').value.trim(),photos:formPhotos.slice()
+  };
+  const eid=document.getElementById('editId').value;
+  obj.id=eid||id();
+  if(USE_SB){
+    const {error}=await sb.from('imoveis').upsert(obj);
+    if(error){toast('Erro ao salvar: '+error.message);return;}
+    await loadPropsSB();
+  }else{
+    if(eid){const idx=db.props.findIndex(p=>p.id===eid);db.props[idx]=obj;}
+    else db.props.unshift(obj);
+    try{save();}catch(err){toast('Erro: armazenamento cheio. Use menos/mais leves fotos.');return;}
+  }
+  toast('Imóvel salvo!');resetForm();renderAdmList();renderProps();
+  admTab('tabList',document.querySelector('.admin-tabs button'));
+}
+function editProp(pid){
+  const p=db.props.find(x=>x.id===pid);if(!p)return;
+  document.getElementById('editId').value=p.id;document.getElementById('formTitle').textContent='Editar imóvel';
+  document.getElementById('pTitle').value=p.title;document.getElementById('pCity').value=p.city;
+  document.getElementById('pDistrict').value=p.district||'';document.getElementById('pAddress').value=p.address||'';
+  document.getElementById('pType').value=p.type;document.getElementById('pPurpose').value=p.purpose;
+  document.getElementById('pPrice').value=p.price;document.getElementById('pArea').value=p.area||'';
+  document.getElementById('pBed').value=p.bed||'';document.getElementById('pBath').value=p.bath||'';
+  document.getElementById('pGarage').value=p.garage||'';document.getElementById('pSuite').value=p.suite||'';
+  document.getElementById('pDesc').value=p.desc||'';formPhotos=(p.photos||[]).slice();renderFormPhotos();
+  admTab('tabNew',document.querySelectorAll('.admin-tabs button')[1]);
+}
+async function delProp(pid){
+  if(!confirm('Excluir este imóvel?'))return;
+  if(USE_SB){
+    const {error}=await sb.from('imoveis').delete().eq('id',pid);
+    if(error){toast('Erro ao excluir: '+error.message);return;}
+    await loadPropsSB();
+  }else{
+    db.props=db.props.filter(p=>p.id!==pid);save();
+  }
+  renderAdmList();renderProps();toast('Imóvel excluído');
+}
+function renderAdmList(){
+  document.getElementById('admCount').textContent=db.props.length;
+  const el=document.getElementById('admList');
+  if(!db.props.length){el.innerHTML='<div class="empty">Nenhum imóvel. Clique em "+ Novo Imóvel".</div>';return;}
+  el.innerHTML=db.props.map(p=>{
+    const c=p.photos&&p.photos[0];
+    const cs=c?`background-image:url('${c}')`:'background:linear-gradient(135deg,#102a43,#1d4e7a);display:flex;align-items:center;justify-content:center;font-size:40px';
+    return `<div class="adm-item">
+      <div class="ph" style="${cs}">${c?'':'🏠'}</div>
+      <div class="ct">
+        <b>${money(p.price)}</b>
+        <p>${p.title}<br>${p.city} · ${p.type} · ${p.purpose}</p>
+        <div class="acts">
+          <button class="btn btn-ghost btn-sm" onclick="editProp('${p.id}')">✏️ Editar</button>
+          <button class="btn btn-danger btn-sm" onclick="delProp('${p.id}')">🗑️ Excluir</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+/* ----- banners ----- */
+function addBanner(e){
+  const files=[...e.target.files];let done=0;
+  files.forEach(f=>resizeImg(f,data=>{db.banners.push({photo:data,title:'A chave da sua casa nova',text:'Luzart Paiva Imobiliária'});done++;if(done===files.length){try{save()}catch(err){toast('Armazenamento cheio')}renderBannerAdm();}}));
+  e.target.value='';
+}
+function renderBannerAdm(){
+  const el=document.getElementById('bannerAdm');
+  el.innerHTML=db.banners.map((b,i)=>`<div class="ba">
+    <div class="img" style="background-image:url('${b.photo}')"></div>
+    <input value="${(b.title||'').replace(/"/g,'&quot;')}" placeholder="Título" onchange="db.banners[${i}].title=this.value;save()">
+    <input value="${(b.text||'').replace(/"/g,'&quot;')}" placeholder="Subtítulo" onchange="db.banners[${i}].text=this.value;save()">
+    <button onclick="db.banners.splice(${i},1);save();renderBannerAdm()">✕</button>
+  </div>`).join('')||'<div class="empty" style="padding:20px">Nenhum banner. Usando arte padrão.</div>';
+}
+
+/* ----- config ----- */
+function loadConfigForm(){
+  document.getElementById('sPhone').value=db.config.phone;
+  document.getElementById('sWhats').value=db.config.whats;
+  document.getElementById('sEmail').value=db.config.email;
+  document.getElementById('sAddr').value=db.config.addr;
+  document.getElementById('sPass').value=db.config.pass;
+}
+function saveConfig(){
+  db.config.phone=document.getElementById('sPhone').value;
+  db.config.whats=document.getElementById('sWhats').value.replace(/\D/g,'');
+  db.config.email=document.getElementById('sEmail').value;
+  db.config.addr=document.getElementById('sAddr').value;
+  save();toast('Dados salvos');refreshSite();
+}
+function savePass(){db.config.pass=document.getElementById('sPass').value||'luzart908';save();toast('Senha alterada');}
+async function exportData(){
+  const data=JSON.stringify(db);
+  try{
+    const dl=await claude.use('downloads');
+    if(dl){await dl.save({filename:'luzart-backup.json',data});toast('Backup salvo!');return;}
+  }catch(e){}
+  // fallback (quando aberto fora do visualizador)
+  const blob=new Blob([data],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='luzart-backup.json';a.click();
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=ev=>{try{db=JSON.parse(ev.target.result);save();toast('Backup importado!');enterDash();renderProps();}catch(err){toast('Arquivo inválido');}};
+  r.readAsText(f);e.target.value='';
+}
+
+/* ----- site contact ----- */
+function refreshSite(){
+  document.getElementById('cPhone').textContent=db.config.phone;
+  document.getElementById('cEmail').textContent=db.config.email;
+  document.getElementById('cAddr').textContent=db.config.addr;
+  const w=waLink('Olá! Vim pelo site da Luzart Paiva e gostaria de mais informações.');
+  document.getElementById('navWhats').href=w;
+  document.getElementById('whatsFloat').onclick=()=>window.open(w,'_blank');
+}
+function sendWhats(){
+  const n=document.getElementById('wfName').value,ph=document.getElementById('wfPhone').value,m=document.getElementById('wfMsg').value;
+  const txt=`Olá! Meu nome é ${n||'(sem nome)'}. Telefone: ${ph||'-'}. ${m||''}`;
+  window.open(waLink(txt),'_blank');
+}
+
+/* ========= INIT ========= */
+function matchPropFromUrl(){
+  let m=location.pathname.match(/\/id-([a-z0-9]+)\/?$/i);
+  if(!m)m=location.hash.match(/imovel-([a-z0-9]+)/i);
+  if(!m)return null;
+  return db.props.find(p=>propCode(p)===m[1]);
+}
+function route(){
+  if(location.hash==='#admin'){showAdmin();return;}
+  const p=matchPropFromUrl();
+  if(p){openProp(p.id,true);return;}
+  closeModal(false);
+}
+window.addEventListener('hashchange',route);
+window.addEventListener('popstate',()=>{
+  const p=matchPropFromUrl();
+  if(p)openProp(p.id,true);else closeModal(false);
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+async function loadPropsSB(){
+  try{const {data,error}=await sb.from('imoveis').select('*').order('created_at',{ascending:false});
+    if(!error&&data)db.props=data;}catch(e){}
+}
+async function boot(){
+  if(SB_URL&&SB_KEY&&window.supabase){
+    USE_SB=true;sb=window.supabase.createClient(SB_URL,SB_KEY);
+    const loc=load();db.config=loc.config;db.banners=loc.banners;
+    try{const {data}=await sb.auth.getSession();sbUser=data&&data.session?data.session.user:null;}catch(e){}
+    await loadPropsSB();
+    document.getElementById('admEmailWrap').style.display='block';
+    document.getElementById('loginHint').textContent='Entre com o e-mail e a senha cadastrados no Supabase (Authentication).';
+  }else{
+    db=load();
+    injectDemoCoords();injectDemoCoordsV2();injectDemoCoordsV3();injectDemoItaitinga();
+  }
+  buildCarousel();renderProps();refreshSite();
+  if(location.hash==='#admin')showAdmin();
+  else{const dp=matchPropFromUrl();if(dp)openProp(dp.id,true);}
+}
+boot();
+</script>
+</body>
+</html>

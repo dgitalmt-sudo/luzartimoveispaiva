@@ -1,0 +1,6 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/imovel/(.*)", "destination": "/index.html" }
+  ]
+}
