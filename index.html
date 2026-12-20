@@ -508,9 +508,9 @@ function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,
 function injectDemoCoords(){
   if(localStorage.getItem('luzart_demo_coords')==='1')return;
   const demo=[
-    {id:id(),title:'Ponto Comercial com Mezanino',city:'Eusébio',district:'Eusébio (Centro)',address:'Coord. -3,874762, -38,460372 · Plus Code 69834GGQ+3V · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Venda',price:320000,area:90,bed:0,bath:1,garage:0,suite:0,desc:'Ponto comercial térreo com escada de acesso a mezanino/segundo pavimento e grande vão gradeado na fachada. Ótimo para loja, depósito ou escritório. Localização comercial no Eusébio.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['/imovel-1.png']},
-    {id:id(),title:'Ponto Comercial em Esquina Movimentada',city:'Eusébio',district:'Eusébio (Centro)',address:'Coord. -3,865886, -38,469489 · Plus Code 69834GMJ+J6 · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Venda',price:450000,area:120,bed:0,bath:2,garage:3,suite:0,desc:'Ponto comercial de esquina em área de grande fluxo, atualmente operando como barbearia. Fachada ampla, estacionamento à frente e boa visibilidade. Ideal para comércio ou serviços.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['/imovel-2.png']},
-    {id:id(),title:'Loja Comercial Pronta',city:'Eusébio',district:'Eusébio',address:'Coord. -3,858090, -38,456892 · Nº 104 · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Aluguel',price:2200,area:70,bed:0,bath:1,garage:0,suite:0,desc:'Loja comercial com fachada revestida em porcelanato, toldo e vitrine. Pronta para funcionar, atualmente ocupada por loja de artigos esportivos. Excelente para varejo no Eusébio.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['/imovel-3.png']}
+    {id:id(),title:'Ponto Comercial com Mezanino',city:'Eusébio',district:'Eusébio (Centro)',address:'Coord. -3,874762, -38,460372 · Plus Code 69834GGQ+3V · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Venda',price:320000,area:90,bed:0,bath:1,garage:0,suite:0,desc:'Ponto comercial térreo com escada de acesso a mezanino/segundo pavimento e grande vão gradeado na fachada. Ótimo para loja, depósito ou escritório. Localização comercial no Eusébio.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['imovel-1.png']},
+    {id:id(),title:'Ponto Comercial em Esquina Movimentada',city:'Eusébio',district:'Eusébio (Centro)',address:'Coord. -3,865886, -38,469489 · Plus Code 69834GMJ+J6 · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Venda',price:450000,area:120,bed:0,bath:2,garage:3,suite:0,desc:'Ponto comercial de esquina em área de grande fluxo, atualmente operando como barbearia. Fachada ampla, estacionamento à frente e boa visibilidade. Ideal para comércio ou serviços.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['imovel-2.png']},
+    {id:id(),title:'Loja Comercial Pronta',city:'Eusébio',district:'Eusébio',address:'Coord. -3,858090, -38,456892 · Nº 104 · CEP 61760-000 · (rua a confirmar)',type:'Comercial',purpose:'Aluguel',price:2200,area:70,bed:0,bath:1,garage:0,suite:0,desc:'Loja comercial com fachada revestida em porcelanato, toldo e vitrine. Pronta para funcionar, atualmente ocupada por loja de artigos esportivos. Excelente para varejo no Eusébio.\n\n(Imóvel de teste cadastrado a partir das coordenadas enviadas.)',photos:['imovel-3.png']}
   ];
   db.props=demo.concat(db.props);
   try{save();localStorage.setItem('luzart_demo_coords','1');}catch(e){}
@@ -521,8 +521,8 @@ function injectDemoCoordsV2(){
   // todos os imóveis de teste passam a ser Venda
   db.props.forEach(p=>{if(p.desc&&p.desc.indexOf('cadastrado a partir das coordenadas')>-1)p.purpose='Venda';});
   const demo2=[
-    {id:id(),title:'Salão/Studio de Beleza Montado',city:'Eusébio',district:'Eusébio',address:'(coordenada ainda não enviada — adicionar no admin)',type:'Comercial',purpose:'Venda',price:380000,area:80,bed:0,bath:2,garage:1,suite:0,desc:'Ponto comercial com fachada moderna, funcionando como studio de beleza. Vitrine de vidro, toldo e ótima apresentação. Pronto para salão, clínica ou varejo.\n\n(Imóvel de teste cadastrado pela foto enviada.)',photos:['/imovel-4.png']},
-    {id:id(),title:'Loja Comercial com Pavimento Superior',city:'Eusébio',district:'Eusébio',address:'(coordenada ainda não enviada — adicionar no admin)',type:'Comercial',purpose:'Venda',price:520000,area:160,bed:0,bath:2,garage:2,suite:0,desc:'Imóvel comercial amplo com loja térrea (atual depósito de material de construção) e pavimento superior. Fachada extensa, ideal para comércio de grande porte ou uso misto.\n\n(Imóvel de teste cadastrado pela foto enviada.)',photos:['/imovel-5.png']}
+    {id:id(),title:'Salão/Studio de Beleza Montado',city:'Eusébio',district:'Eusébio',address:'(coordenada ainda não enviada — adicionar no admin)',type:'Comercial',purpose:'Venda',price:380000,area:80,bed:0,bath:2,garage:1,suite:0,desc:'Ponto comercial com fachada moderna, funcionando como studio de beleza. Vitrine de vidro, toldo e ótima apresentação. Pronto para salão, clínica ou varejo.\n\n(Imóvel de teste cadastrado pela foto enviada.)',photos:['imovel-4.png']},
+    {id:id(),title:'Loja Comercial com Pavimento Superior',city:'Eusébio',district:'Eusébio',address:'(coordenada ainda não enviada — adicionar no admin)',type:'Comercial',purpose:'Venda',price:520000,area:160,bed:0,bath:2,garage:2,suite:0,desc:'Imóvel comercial amplo com loja térrea (atual depósito de material de construção) e pavimento superior. Fachada extensa, ideal para comércio de grande porte ou uso misto.\n\n(Imóvel de teste cadastrado pela foto enviada.)',photos:['imovel-5.png']}
   ];
   db.props=demo2.concat(db.props);
   try{save();localStorage.setItem('luzart_demo_coords_v2','1');}catch(e){}
@@ -531,11 +531,11 @@ function injectDemoCoordsV2(){
 function injectDemoCoordsV3(){
   if(localStorage.getItem('luzart_demo_coords_v3')==='1')return;
   const patch={
-    '/imovel-1.png':{address:'R. Acilon Gonçalves Pinto, 345 - Amador',district:'Amador',cep:'61770-090',price:160000,area:50},
-    '/imovel-2.png':{address:'R. Manoel Gouvêia, s/n - Pedras',district:'Pedras',cep:'61768-830',price:200000,area:80},
-    '/imovel-3.png':{address:'R. do Cruzeiro, 1043 - Mangabeira',district:'Mangabeira',cep:'61760-000',price:180000,area:95},
-    '/imovel-4.png':{address:'Av. Eusébio de Queiroz, 1450 - Tamatanduba',district:'Tamatanduba',cep:'61768-680',price:140000,area:48},
-    '/imovel-5.png':{address:'Estr. Barão de Aquiraz, 3193 - Coaçu',district:'Coaçu',cep:'60871-680',price:170000,area:80}
+    'imovel-1.png':{address:'R. Acilon Gonçalves Pinto, 345 - Amador',district:'Amador',cep:'61770-090',price:160000,area:50},
+    'imovel-2.png':{address:'R. Manoel Gouvêia, s/n - Pedras',district:'Pedras',cep:'61768-830',price:200000,area:80},
+    'imovel-3.png':{address:'R. do Cruzeiro, 1043 - Mangabeira',district:'Mangabeira',cep:'61760-000',price:180000,area:95},
+    'imovel-4.png':{address:'Av. Eusébio de Queiroz, 1450 - Tamatanduba',district:'Tamatanduba',cep:'61768-680',price:140000,area:48},
+    'imovel-5.png':{address:'Estr. Barão de Aquiraz, 3193 - Coaçu',district:'Coaçu',cep:'60871-680',price:170000,area:80}
   };
   db.props.forEach(p=>{
     const key=(p.photos&&p.photos[0])||'';const d=patch[key];
@@ -547,9 +547,9 @@ function injectDemoCoordsV3(){
 function injectDemoItaitinga(){
   if(localStorage.getItem('luzart_demo_itaitinga')==='1')return;
   const demo=[
-    {id:id(),title:'Ponto Comercial no Centro de Itaitinga',city:'Itaitinga',district:'Centro',address:'R. Manoel de Souza, 215 - Centro - Itaitinga/CE, CEP 61880-071',type:'Comercial',purpose:'Venda',price:120000,area:45,bed:0,bath:1,garage:0,suite:0,desc:'Ponto comercial térreo no centro de Itaitinga, área de bom fluxo de pessoas. Ideal para loja de varejo ou serviços.',photos:['/imovel-6.png']},
-    {id:id(),title:'Loja Comercial - Centro de Itaitinga',city:'Itaitinga',district:'Centro',address:'R. Rodolfo Pereira Cavalcante, 132 - Centro - Itaitinga/CE, CEP 61800-550',type:'Comercial',purpose:'Venda',price:140000,area:50,bed:0,bath:1,garage:0,suite:0,desc:'Loja comercial com fachada em bom estado e vitrine, pronta para funcionar. Localização central em Itaitinga.',photos:['/imovel-7.png']},
-    {id:id(),title:'Loja em Galeria Comercial com Estacionamento',city:'Itaitinga',district:'Centro',address:'R. Rodolfo Pereira Cavalcante, 200 - Centro - Itaitinga/CE, CEP 61880-000',type:'Comercial',purpose:'Venda',price:250000,area:90,bed:0,bath:2,garage:0,suite:0,desc:'Loja em galeria comercial moderna com amplo estacionamento à frente e grande circulação. Excelente para comércio, alimentação ou serviços.',photos:['/imovel-8.png']}
+    {id:id(),title:'Ponto Comercial no Centro de Itaitinga',city:'Itaitinga',district:'Centro',address:'R. Manoel de Souza, 215 - Centro - Itaitinga/CE, CEP 61880-071',type:'Comercial',purpose:'Venda',price:120000,area:45,bed:0,bath:1,garage:0,suite:0,desc:'Ponto comercial térreo no centro de Itaitinga, área de bom fluxo de pessoas. Ideal para loja de varejo ou serviços.',photos:['imovel-6.png']},
+    {id:id(),title:'Loja Comercial - Centro de Itaitinga',city:'Itaitinga',district:'Centro',address:'R. Rodolfo Pereira Cavalcante, 132 - Centro - Itaitinga/CE, CEP 61800-550',type:'Comercial',purpose:'Venda',price:140000,area:50,bed:0,bath:1,garage:0,suite:0,desc:'Loja comercial com fachada em bom estado e vitrine, pronta para funcionar. Localização central em Itaitinga.',photos:['imovel-7.png']},
+    {id:id(),title:'Loja em Galeria Comercial com Estacionamento',city:'Itaitinga',district:'Centro',address:'R. Rodolfo Pereira Cavalcante, 200 - Centro - Itaitinga/CE, CEP 61880-000',type:'Comercial',purpose:'Venda',price:250000,area:90,bed:0,bath:2,garage:0,suite:0,desc:'Loja em galeria comercial moderna com amplo estacionamento à frente e grande circulação. Excelente para comércio, alimentação ou serviços.',photos:['imovel-8.png']}
   ];
   db.props=demo.concat(db.props);
   try{save();localStorage.setItem('luzart_demo_itaitinga','1');}catch(e){}
@@ -559,7 +559,7 @@ function money(v){return 'R$ '+Number(v||0).toLocaleString('pt-BR');}
 /* ---- links personalizados por imóvel (estilo chavesnamao) ---- */
 const START_PATH=(location.pathname||'/').replace(/\/imovel\/.*$/,'')||'/';
 function slugify(s){return (s||'').toString().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
-function propCode(p){if(p.code)return p.code;let h=5381;for(const c of p.id)h=((h*33)^c.charCodeAt(0))>>>0;return (''+h).padStart(8,'0').slice(0,8);}
+function propCode(p){if(p.code)return p.code;let h=5381;for(const c of p.id)h=((h*33)^c.charCodeAt(0))>>>0;return (h>>>0).toString(36);}
 function propSlug(p){
   const fin=p.purpose==='Aluguel'?'para-alugar':'a-venda';
   return slugify([p.type,fin,'ce',p.city,p.district,(p.area?p.area+'m2':''),'RS'+p.price].filter(Boolean).join(' '));
@@ -589,9 +589,9 @@ function resizeImg(file,cb){
 /* ========= CAROUSEL ========= */
 let curSlide=0,slideTimer;
 const defaultBanners=[
-  {photo:'/imovel-3.png',kicker:'Luzart Paiva Imobiliária',title:'Imóveis comerciais e residenciais na região de Fortaleza',text:'Compra, venda e locação no Eusébio, Fortaleza, Itaitinga e Aquiraz.'},
-  {photo:'/imovel-2.png',kicker:'Pontos comerciais',title:'Oportunidades para o seu negócio',text:'Lojas, salões e pontos comerciais em localizações estratégicas.'},
-  {photo:'/imovel-4.png',kicker:'CRECI 908J · Atendimento especializado',title:'Negocie com quem conhece a região',text:'Assessoria completa, do primeiro contato à assinatura do contrato.'}
+  {photo:'imovel-3.png',kicker:'Luzart Paiva Imobiliária',title:'Imóveis comerciais e residenciais na região de Fortaleza',text:'Compra, venda e locação no Eusébio, Fortaleza, Itaitinga e Aquiraz.'},
+  {photo:'imovel-2.png',kicker:'Pontos comerciais',title:'Oportunidades para o seu negócio',text:'Lojas, salões e pontos comerciais em localizações estratégicas.'},
+  {photo:'imovel-4.png',kicker:'CRECI 908J · Atendimento especializado',title:'Negocie com quem conhece a região',text:'Assessoria completa, do primeiro contato à assinatura do contrato.'}
 ];
 function buildCarousel(){
   const useBanners = db.banners.length?db.banners.map((b,i)=>({photo:b.photo,title:b.title||defaultBanners[i%3].title,text:b.text||'',kicker:'Luzart Paiva Imobiliária'})):defaultBanners;
@@ -676,7 +676,7 @@ function openProp(pid,fromRoute){
     if(navigator.clipboard){navigator.clipboard.writeText(url).then(()=>toast('Link copiado!')).catch(()=>prompt('Copie o link:',url));}
     else prompt('Copie o link:',url);
   };
-  if(!fromRoute){try{history.pushState({pid:p.id},'',propPath(p));}catch(e){location.hash='/imovel-'+propCode(p);}}
+  if(!fromRoute){try{history.pushState({pid:p.id},'',propPath(p));}catch(e){location.hash='imovel-'+propCode(p);}}
   renderGallery();
   document.getElementById('propModal').classList.add('open');
 }
@@ -923,7 +923,7 @@ window.addEventListener('popstate',()=>{
 document.getElementById('year').textContent=new Date().getFullYear();
 async function loadPropsSB(){
   try{const {data,error}=await sb.from('imoveis').select('*').order('created_at',{ascending:false});
-    if(!error&&data)db.props=data.map(p=>{if(p&&Array.isArray(p.photos))p.photos=p.photos.map(u=>typeof u==='string'?u.replace(/^img\//,'/'):u);return p;});}catch(e){}
+    if(!error&&data)db.props=data.map(p=>{if(p&&Array.isArray(p.photos))p.photos=p.photos.map(u=>typeof u==='string'?u.replace(/^img\//,''):u);return p;});}catch(e){}
 }
 async function boot(){
   if(SB_URL&&SB_KEY&&window.supabase){
